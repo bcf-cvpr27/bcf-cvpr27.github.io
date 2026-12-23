@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Current Frame</title>
+<meta name="claude:search" content="Website of the BCF workshop at CVPR 2027, Beyond the Current Frame: Spatio-Temporal Representations for Robot Learning. A single clean page to read: abstract, motivation, topics, invited speakers, schedule, paper tracks with deadlines, organizers and ethical considerations. Academic workshop homepage, call for papers.">
+<meta name="description" content="BCF | Beyond the Current Frame: Spatio-Temporal Representations for Robot Learning. Workshop at CVPR 2027, Seattle, June 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one quiet column. Section labels sit in a narrow left margin, content in a 680px measure. */
+:root {
+  --bg: #f6f7f4;
+  --surface: #ffffff;
+  --ink: #15211d;
+  --muted: #5a6963;
+  --rule: #dde3df;
+  --accent: #0b6b58;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1513;
+    --surface: #161e1b;
+    --ink: #e6ece9;
+    --muted: #93a39c;
+    --rule: #26322e;
+    --accent: #5fc9ae;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1513;
+  --surface: #161e1b;
+  --ink: #e6ece9;
+  --muted: #93a39c;
+  --rule: #26322e;
+  --accent: #5fc9ae;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+/* Nav */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+.nav .wrap { display: flex; align-items: center; gap: 32px; height: 56px; }
+.brand {
+  font-family: var(--font-display); font-weight: 600; font-size: 18px;
+  letter-spacing: 0.02em; color: var(--ink); text-decoration: none; flex: none;
+}
+.nav ul { display: flex; gap: 24px; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.nav ul::-webkit-scrollbar { display: none; }
+.nav li a {
+  font-size: 14px; color: var(--muted); text-decoration: none; white-space: nowrap;
+  display: block; padding: 6px 0;
+}
+.nav li a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding-top: 72px; padding-bottom: 64px; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em;
+  color: var(--muted); text-transform: uppercase;
+}
+.frames { display: flex; gap: 6px; margin: 28px 0 24px; }
+.frames span {
+  width: 34px; height: 22px; border: 1.5px solid var(--accent); border-radius: 2px;
+}
+.frames span:nth-child(1) { opacity: 0.14; }
+.frames span:nth-child(2) { opacity: 0.26; }
+.frames span:nth-child(3) { opacity: 0.4; }
+.frames span:nth-child(4) { opacity: 0.58; }
+.frames span:nth-child(5) { opacity: 0.78; }
+.frames span:nth-child(6) { background: var(--accent); }
+h1 {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(40px, 7vw, 68px); line-height: 1.04; letter-spacing: -0.02em;
+}
+.subtitle {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(20px, 3vw, 27px); line-height: 1.25; color: var(--muted);
+  margin-top: 14px;
+}
+.lede { max-width: 680px; margin-top: 36px; font-size: 19px; line-height: 1.6; }
+.facts {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  margin-top: 48px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.facts div { padding: 18px 20px 18px 0; }
+.facts div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.facts dt, .label {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--muted);
+}
+.facts dd { margin: 4px 0 0; font-size: 16px; line-height: 1.45; }
+dl { margin: 0; }
+
+/* Sections */
+section { border-top: 1px solid var(--rule); padding: 64px 0; }
+.sec { display: grid; grid-template-columns: 200px minmax(0, 680px); gap: 24px 48px; }
+h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.body { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+h3 {
+  font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1.3;
+  margin-top: 20px;
+}
+.body > h3:first-child { margin-top: 0; }
+
+/* Topics */
+.topics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.topic {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 20px 22px 22px;
+}
+.topic h4 { margin: 0 0 12px; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.topic li, .plain li {
+  position: relative; padding-left: 16px; font-size: 15px; line-height: 1.55; color: var(--ink);
+}
+.topic li + li, .plain li + li { margin-top: 10px; }
+.topic li::before, .plain li::before {
+  content: ""; position: absolute; left: 0; top: 0.68em;
+  width: 6px; height: 1.5px; background: var(--accent);
+}
+.plain li { font-size: 16px; }
+
+/* Rows: speakers, schedule */
+.rows { border-top: 1px solid var(--rule); }
+.row {
+  display: grid; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--rule);
+}
+.speaker { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+.who { display: flex; gap: 14px; align-items: center; min-width: 0; }
+/* Photos: add images/people/<name>.jpg (square). Until a file exists, the initials show. */
+.avatar {
+  position: relative; flex: none; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--rule); overflow: hidden;
+  display: grid; place-items: center;
+}
+.avatar::before {
+  content: attr(data-initials); font-family: var(--font-mono); font-size: 14px;
+  letter-spacing: 0.04em; color: var(--muted);
+}
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.callout {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px;
+  background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+  border-radius: 6px; padding: 18px 22px;
+}
+.callout .label { display: block; }
+.callout strong { display: block; margin-top: 2px; font-weight: 600; font-size: 17px; line-height: 1.4; }
+.contact { font-size: 18px; }
+.contact .label { display: block; margin-bottom: 4px; }
+.speaker .name { font-weight: 600; }
+.speaker .name a { color: var(--ink); text-decoration-color: var(--rule); }
+.speaker .name a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.speaker .aff { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.speaker .talk { font-size: 16px; line-height: 1.5; }
+.tag {
+  display: inline-block; margin-left: 8px; padding: 1px 7px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--rule); border-radius: 999px;
+  vertical-align: 2px; font-weight: 400;
+}
+.slot { grid-template-columns: 64px minmax(0, 1fr); align-items: baseline; }
+.slot time {
+  font-family: var(--font-mono); font-size: 14px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.slot .what { font-size: 16px; line-height: 1.5; }
+.slot .note { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
+.slot.key .what strong { font-weight: 600; }
+
+/* Table */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; min-width: 520px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); }
+thead th {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--muted); border-bottom-color: var(--ink);
+}
+tbody th { font-weight: 500; color: var(--muted); width: 30%; }
+td { font-variant-numeric: tabular-nums; }
+
+/* Organizers */
+.people { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 24px; border-top: 1px solid var(--rule); }
+.person { display: flex; gap: 14px; align-items: center; min-width: 0; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.person .name { font-weight: 600; font-size: 16px; line-height: 1.35; }
+.person .aff { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.person .role { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-top: 3px; }
+
+footer { border-top: 1px solid var(--rule); padding: 32px 0 56px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+
+@media (max-width: 800px) {
+  body { font-size: 16px; }
+  .hero { padding-top: 48px; padding-bottom: 44px; }
+  section { padding: 44px 0; }
+  .sec { grid-template-columns: 1fr; gap: 20px; }
+  .facts { grid-template-columns: 1fr; }
+  .facts div { padding: 14px 0; }
+  .facts div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .topics { grid-template-columns: 1fr; }
+  .callout { grid-template-columns: 1fr; }
+  .people { grid-template-columns: 1fr 1fr; }
+  .speaker { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  .wrap { padding: 0 18px; }
+  .people { grid-template-columns: 1fr; }
+  .nav .wrap { gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">BCF</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#why-now">Why now</a></li>
+        <li><a href="#topics">Topics</a></li>
+        <li><a href="#speakers">Invited speakers</a></li>
+        <li><a href="#format">Format</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="#organizers">Organizers</a></li>
+        <li><a href="#ethics">Ethics</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow">Workshop · CVPR 2027, Seattle, June 2027</p>
+    <div class="frames" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <h1>Beyond the Current Frame</h1>
+    <p class="subtitle">Spatio-Temporal Representations for Robot Learning</p>
+    <p class="lede">Most learned robot policies map the current observation to an action and discard the past. This works for simple tasks but fails when robots must act on occluded objects or in changing, large-scale scenes. This workshop examines the spatio-temporal representations robots maintain between frames, from point-cloud reconstructions, splats, feature fields and scene graphs to structured latent memories: how they are built online from onboard sensors, kept consistent as the scene changes, and used by policies, planners and controllers. A closing debate asks how much spatial and temporal structure robots need, and which representations are most promising.</p>
+    <dl class="facts">
+      <div><dt>Date</dt><dd>TBD, June 2027<br>Afternoon slot</dd></div>
+      <div><dt>Location</dt><dd>CVPR 2027<br>Seattle</dd></div>
+      <div><dt>Format</dt><dd>Half day, in person, talks recorded</dd></div>
+      <div><dt>Submission link</dt><dd>Coming soon<br><a href="#papers">Deadlines</a></dd></div>
+    </dl>
+  </div>
+
+  <section id="why-now">
+    <div class="wrap sec">
+      <h2>Why now</h2>
+      <div class="body">
+        <p>This workshop is about what a robot should remember between frames. We mean spatio-temporal representations in the broad sense: explicit, learned, or hybrid. The questions are the same whichever approach one takes. How is the representation constructed online from the robot's own sensors, within a fixed computational budget? What information should be stored? How does it stay accurate and synchronized when things move? And how does a policy, planner or controller actually use it?</p>
+        <p>Spatial representations for robots are not new, and neither is building them in real time. What has changed in the last two years is the other half of the loop: robot policies have become dramatically more capable, through vision-language-action models, generative world models and, most recently, frontier models acting as robot policies directly. Yet maintaining a persistent understanding of the environment remains difficult. Observation histories, recurrent states and context windows provide temporal information, but do not necessarily give a robot a spatially grounded memory it can update and query as the robot and objects move through the environment. Recent results illustrate both the limitations of current policies in tasks requiring spatial precision and the benefits of providing learned policies with persistent spatial memory.</p>
+        <p>The opportunity is to connect increasingly capable learned policies with representations that maintain spatial state over time. The tools to explore this are also advancing: feature fields and metric-semantic maps have made reconstructions accessible to learned policies, while recent work demonstrated that reconstruction can run inside training, batched across thousands of simulated robots on one GPU. The central question is not whether to use explicit maps or end-to-end approaches, but what spatial and temporal structure actually helps a robot act, how it should be learned or maintained, and whether its benefits justify the added complexity.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap sec">
+      <h2>Topics</h2>
+      <div class="body">
+        <p>Throughout, the question is what a representation does for a robot that has to act. We welcome work on reconstruction, 4D, world models and language grounding that advances how robots represent and interact with their surroundings.</p>
+        <h3>Core</h3>
+        <div class="topics">
+          <div class="topic">
+            <h4>Explicit spatio-temporal representations</h4>
+            <ul>
+              <li>The landscape: maps and reconstructions, surfels, SDFs, Gaussian splats, feature fields, scene graphs, and the trade-offs between them</li>
+              <li>Building them online: incrementally, from onboard sensors, within the compute and memory budgets of real robots</li>
+              <li>Keeping them consistent over time: handling motion, deformation, occlusion, partial observations, and accumulated estimation errors</li>
+            </ul>
+          </div>
+          <div class="topic">
+            <h4>Implicit and learned spatio-temporal representations</h4>
+            <ul>
+              <li>Structured latents, learned spatial memory and world-model states: what spatial structure they carry and how it can be inspected</li>
+              <li>Learning and updating persistent spatial state as the robot and its surroundings change</li>
+              <li>Hybrids: geometric scaffolds with learned content, or learned models conditioned on an explicit map</li>
+            </ul>
+          </div>
+          <div class="topic">
+            <h4>The interface to robot learning</h4>
+            <ul>
+              <li>In policies: how diffusion policies, RL policies and VLAs consume and retain spatial state, and how that changes the policy design</li>
+              <li>In training: integrating spatial representations into robot learning, including at the scale of parallel RL environments</li>
+              <li>In deployment: maintaining spatial memory over extended operation, deciding what to retain under memory constraints, and adapting representations from experience</li>
+            </ul>
+          </div>
+          <div class="topic">
+            <h4>Measuring what structure buys</h4>
+            <ul>
+              <li>Evaluations that distinguish the contribution of spatial memory from the policy architecture, including comparisons with history-conditioned and recurrent policies</li>
+              <li>Benchmarks that require persistent memory, adaptation to dynamic environments or reasoning about objects outside the current field of view</li>
+              <li>Trade-offs between task performance, computational cost, memory requirements and representation complexity</li>
+            </ul>
+          </div>
+        </div>
+        <h3>We also welcome</h3>
+        <ul class="plain">
+          <li>Language-aligned and semantically annotated representations</li>
+          <li>Spatial representations as the interface between agentic foundation models and low-level control: what an agent should query, what it should remember between calls, and what scaffolding (maps, coordinate frames, auxiliary views) it needs to act reliably</li>
+          <li>3D representations for safety and reactive control: collision checking, geometric constraints, uncertainty in the map</li>
+          <li>Shared spatial representations across robots: merging, aligning and keeping consistent the maps of several robots working in the same space, and what a policy can do with another robot's memory</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="speakers">
+    <div class="wrap sec">
+      <h2>Invited speakers</h2>
+      <div class="body">
+        <p class="label">Speaker · Tentative title</p>
+        <div class="rows">
+          <div class="row speaker">
+            <div class="who"><span class="avatar" data-initials="IA"><img src="images/people/iro-armeni.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name"><a href="https://ir0.github.io/">Iro Armeni</a></div><div class="aff">Stanford</div></div></div>
+            <div class="talk">Representations of Structured but Changing Environments</div>
+          </div>
+          <div class="row speaker">
+            <div class="who"><span class="avatar" data-initials="JC"><img src="images/people/javier-civera.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name"><a href="https://scholar.google.es/citations?user=j_sMzokAAAAJ">Javier Civera</a></div><div class="aff">University of Zaragoza</div></div></div>
+            <div class="talk">The diversity and challenges of spatio-temporal representations</div>
+          </div>
+          <div class="row speaker">
+            <div class="who"><span class="avatar" data-initials="CF"><img src="images/people/chelsea-finn.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name"><a href="https://engineering.stanford.edu/people/chelsea-finn">Chelsea Finn</a></div><div class="aff">Stanford, Physical Intelligence</div></div></div>
+            <div class="talk">Learning Spatial Representations through Robotic Interaction</div>
+          </div>
+          <div class="row speaker">
+            <div class="who"><span class="avatar" data-initials="LC"><img src="images/people/luca-carlone.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name"><a href="https://lucacarlone.mit.edu/">Luca Carlone</a></div><div class="aff">MIT</div></div></div>
+            <div class="talk">3D Scene Graphs as Spatial Memory for Robot Planning</div>
+          </div>
+          <div class="row speaker">
+            <div class="who"><span class="avatar" data-initials="MA"><img src="images/people/mido-assran.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name"><a href="https://www.midoassran.ca/">Mido Assran</a></div><div class="aff">AMI Labs</div></div></div>
+            <div class="talk">Learning Predictive World Models in Latent Space for Robot Planning</div>
+          </div>
+          <div class="row speaker">
+            <div class="who"><span class="avatar" data-initials="AH"><img src="images/people/ankur-handa.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name"><a href="https://ankurhanda.github.io/">Ankur Handa</a></div><div class="aff">NVIDIA</div></div></div>
+            <div class="talk">Spatial Representations for Learning Dexterous Manipulation</div>
+          </div>
+          <div class="row speaker">
+            <div class="who"><span class="avatar" data-initials="KS"><img src="images/people/katja-schwarz.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name"><a href="https://katjaschwarz.github.io/">Katja Schwarz</a></div><div class="aff">World Labs</div></div></div>
+            <div class="talk">Spatial Context in Autoregressive Diffusion Transformers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="format">
+    <div class="wrap sec">
+      <h2>Format</h2>
+      <div class="body">
+        <p>Half day workshop, in person, with talks recorded. The program has six invited talks of 20 minutes in two blocks, a spotlight session for accepted papers, posters over coffee, and a 50-minute Oxford-style debate in place of a panel on the question behind the title: how much spatial structure a robot needs and whether it should be built in or learned. Two teams of invited speakers argue for and against, with the seventh invited speaker moderating it; at least two speakers will argue that robots should learn about space from data, with as few built-in spatial models as possible.</p>
+
+        <h3>Schedule</h3>
+        <p class="label">Afternoon slot · Workshop date TBD</p>
+        <div class="rows">
+          <div class="row slot"><time>13:30</time><div class="what">Organizers’ welcome and framing of the workshop debate</div></div>
+          <div class="row slot"><time>13:40</time><div class="what">Invited talk 1 (20 min)</div></div>
+          <div class="row slot"><time>14:00</time><div class="what">Invited talk 2</div></div>
+          <div class="row slot"><time>14:20</time><div class="what">Invited talk 3</div></div>
+          <div class="row slot"><time>14:40</time><div class="what">Invited talk 4</div></div>
+          <div class="row slot"><time>15:00</time><div class="what">Five 4-minute paper spotlights from both tracks</div></div>
+          <div class="row slot"><time>15:20</time><div class="what">Coffee and posters</div></div>
+          <div class="row slot"><time>15:50</time><div class="what">Invited talk 5</div></div>
+          <div class="row slot"><time>16:10</time><div class="what">Invited talk 6</div></div>
+          <div class="row slot key"><time>16:30</time><div class="what"><strong>Oxford-style debate: how much spatio-temporal structure does a robot need?</strong><span class="note">Moderated by the seventh invited speaker, with three rounds per side, audience questions introduced in the second round, an open floor before closing statements, and a show of hands before and after.</span></div></div>
+          <div class="row slot"><time>17:20</time><div class="what">Awards and closing remarks by the organizers</div></div>
+        </div>
+
+        <h3>Audience engagement</h3>
+        <p>The debate includes a show of hands before and after to capture changes in opinion. During the poster session, we collect questions on a shared board for the moderator to introduce during the debate. The audience can also participate in an open-floor discussion before the closing round. Spotlights cover both tracks, and each invited talk includes time for questions.</p>
+        <p>After the workshop, we will publish a written summary of the debate, including the opening positions and voting results, alongside a curated list of benchmarks testing memory, adaptation to dynamic environments, or out-of-view reasoning, compiled with the speakers. Both will be available on the workshop website.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="papers">
+    <div class="wrap sec">
+      <h2>Papers</h2>
+      <div class="body">
+        <div class="callout">
+          <div><span class="label">Submission link</span><strong>Coming soon</strong></div>
+          <div><span class="label">Archival deadline</span><strong>5 February 2027</strong></div>
+          <div><span class="label">Non-archival deadline</span><strong>17 April 2027</strong></div>
+        </div>
+        <p>Two tracks. An archival track in the CVPR workshop proceedings (8 pages, CVPR format, official deadlines) and a non-archival track (4 or 8 pages, open to work under review elsewhere, so results headed to CoRL or NeurIPS can still be shown). Every accepted paper gets a poster and the strongest from either track get a spotlight.</p>
+        <p>Both tracks use double-blind reviewing on OpenReview, with two reviewers per paper. Archival papers appear in the CVPR 2027 workshop proceedings; non-archival papers are hosted on the workshop website only.</p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Milestone</th><th scope="col">Archival track</th><th scope="col">Non-archival track</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Format</th><td>8 pages excl. references, CVPR style</td><td>4 or 8 pages excl. references, CVPR style</td></tr>
+              <tr><th scope="row">Submission deadline</th><td>5 February 2027</td><td>17 April 2027</td></tr>
+              <tr><th scope="row">Reviews due</th><td>5 March 2027</td><td>14 May 2027</td></tr>
+              <tr><th scope="row">Decisions</th><td>12 March 2027</td><td>21 May 2027</td></tr>
+              <tr><th scope="row">Author metadata (CVPR)</th><td>29 March 2027</td><td>not required</td></tr>
+              <tr><th scope="row">Camera-ready</th><td>23 April 2027</td><td>4 June 2027 (website)</td></tr>
+              <tr><th scope="row">Published in</th><td>CVPR 2027 workshop proceedings</td><td>Workshop website</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The non-archival track will be especially valuable for students, allowing them to present early-stage work without precluding later conference submissions. We will offer a best student paper award and seek sponsorship for travel support for student presenters.</p>
+
+        <h3>Program committee</h3>
+        <p>The organizers form the initial program committee and act as area chairs, handling submissions and making final decisions. An additional 12 to 15 reviewers will be recruited from the organizers’ and invited speakers’ research networks, supplemented by open nominations in January, to broaden expertise and geographic representation.</p>
+        <p>Each paper receives two reviews. Conflicts of interest will be managed according to CVPR guidelines. Organizers will not handle submissions with which they have a conflict.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="organizers">
+    <div class="wrap sec">
+      <h2>Organizers</h2>
+      <div class="body">
+        <p>Our team brings together researchers who build spatial representations and those who train policies to use them, spanning mapping, neural scene representations, world models and real-time robot systems. The organizers represent both industry and academia, including NVIDIA, ETH Zurich, the RAI Institute, the University of St. Gallen, MIT, Johns Hopkins, Amazon Robotics and Google.</p>
+        <div class="people">
+          <div class="person"><span class="avatar" data-initials="VR"><img src="images/people/vikram-ramasamy.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Vikram Ramasamy</div><div class="aff">NVIDIA</div><div class="role">Primary contact</div></div></div>
+          <div class="person"><span class="avatar" data-initials="DR"><img src="images/people/david-recasens.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">David Recasens</div><div class="aff">NVIDIA</div><div class="role">Secondary contact</div></div></div>
+          <div class="person"><span class="avatar" data-initials="PR"><img src="images/people/pascal-roth.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Pascal Roth</div><div class="aff">ETH Zurich, RSL</div></div></div>
+          <div class="person"><span class="avatar" data-initials="VR"><img src="images/people/victor-reijgwart.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Victor Reijgwart</div><div class="aff">RAI</div></div></div>
+          <div class="person"><span class="avatar" data-initials="AG"><img src="images/people/abel-gawel.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Abel Gawel</div><div class="aff">RAI</div></div></div>
+          <div class="person"><span class="avatar" data-initials="SM"><img src="images/people/sam-mady.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Sam Mady</div><div class="aff">NVIDIA</div></div></div>
+          <div class="person"><span class="avatar" data-initials="MO"><img src="images/people/martin-r-oswald.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Martin R. Oswald</div><div class="aff">University of St. Gallen</div></div></div>
+          <div class="person"><span class="avatar" data-initials="AT"><img src="images/people/annika-thomas.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Annika Thomas</div><div class="aff">Amazon Robotics (Boston)</div></div></div>
+          <div class="person"><span class="avatar" data-initials="KJ"><img src="images/people/krishna-murthy-jatavallabhula.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Krishna Murthy Jatavallabhula</div><div class="aff">Johns Hopkins University</div></div></div>
+          <div class="person"><span class="avatar" data-initials="NG"><img src="images/people/nicolas-gorlo.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Nicolas Gorlo</div><div class="aff">MIT</div></div></div>
+          <div class="person"><span class="avatar" data-initials="MN"><img src="images/people/michael-niemeyer.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Michael Niemeyer</div><div class="aff">Google</div></div></div>
+          <div class="person"><span class="avatar" data-initials="NB"><img src="images/people/nicholas-blauch.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Nicholas Blauch</div><div class="aff">NVIDIA</div></div></div>
+          <div class="person"><span class="avatar" data-initials="TS"><img src="images/people/tuur-stuyck.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Tuur Stuyck</div><div class="aff">NVIDIA</div></div></div>
+          <div class="person"><span class="avatar" data-initials="AM"><img src="images/people/alex-millane.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Alex Millane</div><div class="aff">NVIDIA</div></div></div>
+          <div class="person"><span class="avatar" data-initials="PT"><img src="images/people/prune-truong.jpg" alt="" loading="lazy" onerror="this.remove()"></span><div><div class="name">Prune Truong</div><div class="aff">Google</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ethics">
+    <div class="wrap sec">
+      <h2>Ethical considerations</h2>
+      <div class="body">
+        <p>A robot that maintains a persistent model of its surroundings may retain detailed information about homes, hospitals and workplaces long after it was observed. This raises questions of consent, data retention and access, particularly when the stored information concerns people who have not agreed to its collection. We will bring these questions into the debate, ask every submission for a short statement on data provenance and intended deployment, and give reviewers a dedicated field to assess ethical considerations. No challenge is planned for the first edition, so no dataset will be released under the workshop's name.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap sec">
+      <h2>Contact</h2>
+      <div class="body">
+        <p class="contact"><span class="label">Primary contact</span>Vikram Ramasamy, NVIDIA<br><a href="mailto:vramasamy@nvidia.com">vramasamy@nvidia.com</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>BCF | Beyond the Current Frame: Spatio-Temporal Representations for Robot Learning</span>
+    <span>CVPR 2027, Seattle, June 2027</span>
+  </div>
+</footer>
+
+</body>
+</html>
